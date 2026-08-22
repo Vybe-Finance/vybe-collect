@@ -1,8 +1,22 @@
 # Vybe Collect — one catalog, humans and agents get paid
 
+[![skills.sh](https://skills.sh/b/Vybe-Finance/vybe-collect)](https://skills.sh/Vybe-Finance/vybe-collect)
+
 **Agent Skill for [Vybe Collect](https://www.vybe.finance/collect)** — the inbound rail where **people and AI agents pay the same offerings**. Publish a price list once. Humans book on your storefront. Agents discover your catalog, hit HTTP 402, settle USDC/USDT, and retry. Money lands on **one Vybe balance**.
 
 Collect is how sellers **get paid** in agentic commerce. Pair with [vybe-checkout](https://github.com/Vybe-Finance/vybe-checkout) for hosted cart sessions; use **this skill** when you gate APIs, ship `express-vybe-402`, or wire the agent catalog.
+
+---
+
+## Install via skills.sh (recommended)
+
+[skills.sh](https://skills.sh) is the open Agent Skills directory (Vercel). **No submission form** — public GitHub + valid `SKILL.md` + installs via the CLI.
+
+```bash
+npx skills add Vybe-Finance/vybe-collect -g -y
+```
+
+Installs to Cursor, Claude Code, Codex, Copilot, and [70+ agents](https://skills.sh/docs). Add `-a cursor` to target one agent. Leaderboard rank comes from anonymous install counts.
 
 ---
 
@@ -58,7 +72,7 @@ This repo is a portable **`SKILL.md`** package ([Agent Skills open standard](htt
 
 ---
 
-## Install
+## Install (manual / git clone)
 
 ```bash
 # Pick ONE path for your primary IDE, or clone to several (see table above)
