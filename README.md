@@ -4,7 +4,9 @@
 
 **Agent Skill for [Vybe Collect](https://www.vybe.finance/collect)** — the inbound rail where **people and AI agents pay the same offerings**. Publish a price list once. Humans book on your storefront. Agents discover your catalog, hit HTTP 402, settle USDC/USDT, and retry. Money lands on **one Vybe balance**.
 
-Collect is how sellers **get paid** in agentic commerce. Pair with [vybe-checkout](https://github.com/Vybe-Finance/vybe-checkout) for hosted cart sessions; use **this skill** when you gate APIs, ship `express-vybe-402`, or wire the agent catalog.
+Collect is how sellers **get paid** in agentic commerce. Pair with [vybe-checkout](https://github.com/Vybe-Finance/vybe-checkout) for hosted cart sessions; use **this skill** when you gate APIs, ship `express-vybe-402@0.1.4+`, or wire the agent catalog.
+
+**One-evening path:** [vybe.finance/collect/hackathon](https://www.vybe.finance/collect/hackathon)
 
 ---
 
@@ -38,10 +40,12 @@ Installs to Cursor, Claude Code, Codex, Copilot, and [70+ agents](https://skills
 - **Service page** `/s/@you` for humans
 - **Agent catalog** `GET /api/agent/collect/{username}`
 - **HTTP 402 / x402** pay on offerings and gated routes
-- **`express-vybe-402`** — `npm i express-vybe-402` middleware for your Express API
+- **`express-vybe-402`** — `npm i express-vybe-402@0.1.4` middleware for your Express API
 - **Invoke proxy** — agents call Vybe; your upstream stays private (api/mcp)
 - **Business API** — offerings, webhooks, `vybe_col_…` keys
 - **This skill** — teaches your AI IDE how to integrate without guessing endpoints
+- **Hackathon path** — https://www.vybe.finance/collect/hackathon
+- **Integrate docs** — https://www.vybe.finance/collect/integrate
 
 Offering types: session, api, mcp, asset, credit, membership, event, license, retainer, tip.
 
@@ -132,7 +136,7 @@ app.get("/v1/insights", requireVybePayment({
 }), handler);
 ```
 
-Full detail: [`reference.md`](reference.md) · [`SKILL.md`](SKILL.md) · [OpenAPI](https://www.vybe.finance/mobiledocs)
+Full detail: [`reference.md`](reference.md) · [`SKILL.md`](SKILL.md) · [OpenAPI](https://www.vybe.finance/collect/openapi) · [Hackathon](https://www.vybe.finance/collect/hackathon)
 
 ---
 

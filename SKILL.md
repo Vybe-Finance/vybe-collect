@@ -8,14 +8,16 @@ description: >-
   agent catalog, pay-per-request API, requireVybePayment, /api/agent/collect,
   or getting paid by agents.
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
 # Vybe Collect (get-paid / agent catalog)
 
 You are integrating **Vybe Collect** — inbound money for `@username` sellers. Humans and agents pay the **same offerings**. Credits land on the seller’s Vybe balance.
 
-**Canonical origin:** `https://www.vybe.finance` (prefer **www**).
+**Canonical origin:** `https://www.vybe.finance` (use **www**; apex also works but prefer www in docs/snippets).
+
+**Buildathon / one-evening path:** https://www.vybe.finance/collect/hackathon
 
 ## When to use this vs Checkout
 
@@ -31,7 +33,7 @@ You are integrating **Vybe Collect** — inbound money for `@username` sellers. 
 2. **Accept payments from AI agents (Vybe Collect)** enabled for public catalog
 3. At least one active offering (`svc_…`) with price + type
 4. For Business API: `vybe_col_…` key
-5. For own-server gating: `npm i express-vybe-402`
+5. For own-server gating: `npm i express-vybe-402@0.1.4` (or `@latest` once ≥0.1.4)
 
 ## Pick an integration path
 
@@ -42,7 +44,8 @@ C) Gate your API — express-vybe-402 on routes (402 → pay → retry)
 D) Invoke proxy — API/MCP offerings; agents hit Vybe invoke URL only
 ```
 
-Use **A** for freelancers. **B+C** for SaaS. **D** when you don’t want agents calling your origin.
+Use **A** for freelancers. **B+C** for SaaS. **D** when you don’t want agents calling your origin.  
+For a hackathon room, start at [/collect/hackathon](https://www.vybe.finance/collect/hackathon) then Path C.
 
 ## Path A — Codeless checklist
 
@@ -72,8 +75,10 @@ Offering types include: `session`, `api`, `mcp`, `asset`, `credit`, `membership`
 ## Path C — Gate your Express route
 
 ```bash
-npm install express-vybe-402
+npm install express-vybe-402@0.1.4
 ```
+
+`0.1.4+` defaults to `https://www.vybe.finance` and rewrites apex `vybe.finance` → **www** (env + `origin` option).
 
 ```js
 const { requireVybePayment } = require("express-vybe-402");
@@ -99,7 +104,7 @@ app.get(
 
 Trial (if seller set `trialFreeRequests`): `Authorization: Bearer vapt_…` may pass without pay until exhausted.
 
-Set `VYBE_ORIGIN=https://www.vybe.finance` in production.
+Set `VYBE_ORIGIN=https://www.vybe.finance` in production (optional if using 0.1.4+ defaults).
 
 ## Path D — Invoke proxy (api / mcp)
 
@@ -146,7 +151,10 @@ Settle with `PAYMENT-SIGNATURE` / `X-PAYMENT`, or `POST …/status` with `{ publ
 ## More detail
 
 - [reference.md](reference.md) — endpoints, headers, trial
+- Hackathon path: https://www.vybe.finance/collect/hackathon
+- Integrate guide: https://www.vybe.finance/collect/integrate
+- OpenAPI: https://www.vybe.finance/collect/openapi
 - Product: https://www.vybe.finance/collect
 - Package: https://www.npmjs.com/package/express-vybe-402
-- OpenAPI: https://www.vybe.finance/mobiledocs
 - Agent brief: https://www.vybe.finance/llms.txt
+- Checkout skill: https://github.com/Vybe-Finance/vybe-checkout
